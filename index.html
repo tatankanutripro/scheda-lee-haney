@@ -1,0 +1,205 @@
+<!doctype html>
+<html lang="it">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Lee Haney Team Tatanka</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Oswald:wght@500;700&family=Inter:wght@400;600;700&display=swap">
+<style>
+/* Layout: copertina chiara con citazione su fondo crema, una colonna da manuale, %1RM come etichetta nelle tabelle */
+:root{
+  --bg:#ffffff; --surface:#f5f6f9; --fg:#141a2b; --muted:#5b6478; --line:#dde1ea;
+  --maroon:#7f1d1d; --copper:#b45309; --cream:#fef3c7; --cream-fg:#7c2d12; --warn-soft:#fdf1f1;
+  --navy:#1e3a8a; --hot:#fde2e4; --hot-fg:#9f1239; --cool:#e5e9f0; --cool-fg:#1f2937;
+  --display:"Oswald","Arial Narrow",Arial,sans-serif;
+  --body:"Inter",system-ui,-apple-system,"Segoe UI",sans-serif;
+}
+@media (prefers-color-scheme: dark){:root:not([data-theme="light"]){
+  --bg:#10131b; --surface:#181d29; --fg:#e9ecf3; --muted:#a2aabb; --line:#2a3142;
+  --maroon:#f08a8a; --copper:#f59e42; --cream:#2a2210; --cream-fg:#f5c77a; --warn-soft:#2a1719;
+  --navy:#5b7be6; --hot:#3a1820; --hot-fg:#f7a1b3; --cool:#232b3d; --cool-fg:#e9ecf3; color-scheme:dark}}
+:root[data-theme="dark"]{
+  --bg:#10131b; --surface:#181d29; --fg:#e9ecf3; --muted:#a2aabb; --line:#2a3142;
+  --maroon:#f08a8a; --copper:#f59e42; --cream:#2a2210; --cream-fg:#f5c77a; --warn-soft:#2a1719;
+  --navy:#5b7be6; --hot:#3a1820; --hot-fg:#f7a1b3; --cool:#232b3d; --cool-fg:#e9ecf3; color-scheme:dark}
+body{margin:0;background:var(--bg);color:var(--fg);font-family:var(--body);font-size:16px;line-height:1.6}
+.inner{max-width:860px;margin:0 auto;padding-left:max(16px,env(safe-area-inset-left,0px));padding-right:max(16px,env(safe-area-inset-right,0px))}
+.hero{padding-top:3.5rem;padding-bottom:2.5rem;text-align:center}
+.badge{display:inline-block;background:#7f1d1d;color:#ffffff;font-weight:700;font-size:.75rem;letter-spacing:.2em;text-transform:uppercase;padding:.45rem 1rem;border-radius:4px}
+h1{font-family:var(--display);font-weight:700;font-size:clamp(2.1rem,6.5vw,3.5rem);line-height:1.08;margin:1.2rem 0 .8rem;text-transform:uppercase;text-wrap:balance}
+.sub{color:var(--copper);font-weight:700;font-size:1.1rem;margin:0;text-wrap:balance}
+.rule{width:60px;height:4px;background:var(--maroon);margin:1.6rem auto}
+.quote{background:var(--cream);border-left:4px solid var(--copper);color:var(--cream-fg);font-style:italic;padding:1.1rem 1.4rem;max-width:620px;margin:0 auto}
+.quote b{display:block;margin-top:.3rem}
+.facts{margin-top:1.6rem;display:grid;gap:.2rem;font-size:.95rem;color:var(--muted)}
+.facts b{color:var(--fg)}
+.dl{display:inline-block;margin-top:1.6rem;background:#7f1d1d;color:#ffffff;font-weight:700;text-decoration:none;padding:.85rem 1.5rem;border-radius:4px;letter-spacing:.05em;text-transform:uppercase;font-size:.85rem}
+.dl:hover,.dl:focus-visible{filter:brightness(1.2)}
+main{padding-block:1rem 3rem}
+.toc h2{color:var(--maroon)}
+.toc ol{margin:0;padding-left:1.4rem;display:grid;gap:.3rem;font-size:.95rem}
+.toc a{color:var(--fg);text-decoration:none}.toc a:hover,.toc a:focus-visible{color:var(--maroon);text-decoration:underline}
+h2{font-family:var(--display);font-weight:500;font-size:1.6rem;color:var(--maroon);text-transform:uppercase;letter-spacing:.03em;margin:2.8rem 0 1rem;padding-bottom:.4rem;border-bottom:2px solid var(--hot);text-wrap:balance}
+h3{font-size:1.1rem;margin:1.8rem 0 .6rem}
+p{margin:0 0 1rem}
+.warn{background:var(--warn-soft);border-left:4px solid var(--maroon);color:var(--maroon);padding:1rem 1.2rem;font-size:.85rem;margin-bottom:1rem}
+.warn strong{display:block;text-transform:uppercase;margin-bottom:.3rem}
+.box{border:1px solid var(--line);background:var(--surface);border-radius:6px;padding:1.1rem 1.3rem;margin:1rem 0}
+.box h3{color:var(--maroon);margin:0 0 .5rem}
+ul.list,ol.list{padding-left:1.3rem;display:grid;gap:.5rem;margin:0}
+.table-wrap{overflow-x:auto;border:1px solid var(--line)}
+table{border-collapse:collapse;width:100%;min-width:660px;font-size:.9rem}
+th{background:var(--navy);color:#ffffff;text-align:left;font-size:.75rem;letter-spacing:.05em;text-transform:uppercase;padding:.8rem}
+td{padding:.75rem .8rem;border-top:1px solid var(--line);vertical-align:middle;font-variant-numeric:tabular-nums}
+tbody tr:nth-child(even){background:var(--surface)}
+td.ex{font-weight:700;width:22%}
+.pct{display:inline-block;font-size:.75rem;font-weight:700;padding:.15rem .45rem;border-radius:4px;background:var(--cool);color:var(--cool-fg);white-space:nowrap}
+.pct.hot{background:var(--hot);color:var(--hot-fg)}
+.chart{margin:1.4rem 0;padding:1rem 1.2rem;border:1px solid var(--line)}
+.chart-title{font-size:.85rem;color:var(--muted);margin:0 0 .8rem;text-align:center}
+.bars{display:grid;grid-template-columns:repeat(4,1fr);gap:14px;align-items:end;height:180px;border-bottom:1px solid var(--muted)}
+.bar{background:var(--navy);display:flex;align-items:flex-start;justify-content:center;color:#ffffff;font-size:.8rem;font-weight:700;padding-top:4px;font-variant-numeric:tabular-nums}
+.labels{display:grid;grid-template-columns:repeat(4,1fr);gap:14px;font-size:.75rem;color:var(--muted);text-align:center;margin-top:.4rem}
+.foot{text-align:center;color:var(--muted);font-size:.78rem;letter-spacing:.14em;text-transform:uppercase;border-top:1px solid var(--line);padding-top:1.2rem;margin-top:2.5rem}
+</style>
+</head>
+<body>
+<header class="hero">
+  <div class="inner">
+    <span class="badge">Tatanka Motivational Trainer</span>
+    <h1>Episodio 10<br>Lee Haney Heavy Density Routine</h1>
+    <p class="sub">La Guida Definitiva al Protocollo di Allenamento 3 ON / 1 OFF per Ipertrofia e Longevità Muscolare</p>
+    <div class="rule"></div>
+    <div class="quote">“Stimulate, Don't Annihilate. Il segreto del successo non è distruggere il muscolo, ma stimolarlo con il massimo carico gestibile per consentire la crescita e la continuità negli anni.”<b>Lee Haney (8 volte Mr. Olympia)</b></div>
+    <div class="facts">
+      <span><b>Autore:</b> Coach Mario, Head Coach TEAM TATANKA</span>
+      <span><b>Categoria:</b> Powerbuilding &amp; Old School Bodybuilding</span>
+    </div>
+    <a class="dl" href="scheda-lee-haney-team-tatanka.pdf" download>Scarica la scheda in PDF</a>
+  </div>
+</header>
+
+<main class="inner">
+  <nav class="toc" aria-label="Indice">
+    <h2>Indice dei contenuti</h2>
+    <ol>
+      <li><a href="#intro">Disclaimer Medico &amp; Introduzione del Coach Mario</a></li>
+      <li><a href="#filosofia">La Filosofia di Lee Haney: "Stimulate, Don't Annihilate"</a></li>
+      <li><a href="#parametri">Parametri Tecnici e Linee Guida Operative</a></li>
+      <li><a href="#scheda">Scheda di Allenamento: Split 3 Giorni ON / 1 Giorno OFF</a></li>
+      <li><a href="#nutrizione">Nutrizione &amp; Integrazione Old School</a></li>
+    </ol>
+  </nav>
+
+  <section id="intro">
+    <h2>1. Disclaimer Medico &amp; Introduzione del Coach Mario</h2>
+    <div class="warn"><strong>Avviso medico legale importante</strong>Le informazioni contenute in questo documento hanno scopo esclusivamente informativo e formativo. Il programma di allenamento descritto è ad alta intensità e richiede un buono stato di salute generale. Prima di intraprendere qualsiasi attività fisica intensiva o modificare la propria dieta, è obbligatorio consultare un medico di medicina generale o uno specialista in medicina dello sport. Il TEAM TATANKA declina ogni responsabilità per infortuni derivanti dall'esecuzione impropria degli esercizi descritti.</div>
+    <p>Benvenuto nell'<strong>Episodio 10</strong> della serie ufficiale firmata <em>TEAM TATANKA</em>. Sono il Coach Mario, Head Coach del Team, e in questo capitolo analizziamo e strutturiamo uno dei sistemi di allenamento più vincenti, solidi e storici del bodybuilding mondiale: la <strong>Heavy Density Routine</strong> di <strong>Lee Haney</strong>.</p>
+    <p>Nell'era moderna dell'allenamento si tende spesso ad oscillare tra due estremi opposti: l'inutile cedimento sistematico a volume estremo che porta all'esaurimento del sistema nervoso centrale, o volumi ridotti all'osso che non offrono uno stimolo tensivo sufficiente. Il sistema di Lee Haney rappresenta la sintesi perfetta tra densità, carichi multiarticolari pesanti e sostenibilità sul lungo periodo.</p>
+  </section>
+
+  <section id="filosofia">
+    <h2>2. La Filosofia di Lee Haney: "Stimulate, Don't Annihilate"</h2>
+    <p>Lee Haney ha dominato la scena del bodybuilding mondiale dal 1984 al 1991, conquistando ben <strong>8 titoli consecutivi di Mr. Olympia</strong>. La caratteristica straordinaria della sua carriera è stata la capacità di costruire uno dei fisici più imponenti, densi ed estetici della storia della disciplina senza mai subire infortuni gravi ai muscoli o alle articolazioni.</p>
+    <div class="box">
+      <h3>I Tre Pilastri della Filosofia Haney:</h3>
+      <ul class="list">
+        <li><strong>Stimolazione Controllata:</strong> L'obiettivo della seduta è attivare le fibre muscolari ad alta soglia senza distruggere la struttura connettivale e articolare.</li>
+        <li><strong>Densità e Tensione Meccanica:</strong> Uso costante di esercizi fondamentali pesanti con recuperi rigidi (60-90 secondi) per mantenere elevata la densità di lavoro.</li>
+        <li><strong>Frequenza e Split Differenziato:</strong> La struttura 3 giorni ON e 1 giorno OFF permette di allenare ogni gruppo muscolare con un intervallo di recupero ottimale per la sintesi proteica.</li>
+      </ul>
+    </div>
+    <p>A differenza dei sistemi ad altissima intensità e bassissimo volume (come il Heavy Duty di Mike Mentzer), la metodologia di Haney sfrutta un volume intermedio ad alto carico con tempi di recupero serrati, inducendo un grande accumulo di stress metabolico unito ad una reale tensione meccanica.</p>
+  </section>
+
+  <section id="parametri">
+    <h2>3. Parametri Tecnici e Linee Guida Operative</h2>
+    <p>Per applicare con successo la <em>Heavy Density Routine</em> occorre rispettare rigorosamente i parametri di carico e cadenza stabiliti dal protocollo:</p>
+    <div class="table-wrap"><table>
+      <thead><tr><th>Parametro tecnico</th><th>Valore di riferimento</th><th>Descrizione e applicazione operativa</th></tr></thead>
+      <tbody>
+        <tr><td class="ex">Intensità di Carico</td><td>75% – 85% del 1RM</td><td>Carichi compresi tra 6 e 10 RM effettivi. L'ultima ripetizione della serie deve essere impegnativa ma priva di compensi.</td></tr>
+        <tr><td class="ex">Tempi di Recupero</td><td>60 – 90 secondi</td><td>Mantenere il cronometro attivo. Il recupero breve garantisce l'effetto densità metabolica caratteristico della routine.</td></tr>
+        <tr><td class="ex">Cadenza Esecutiva (TUT)</td><td>3 - 1 - 2</td><td>3s fase eccentrica (discesa controllata), 1s fermo isometrico al punto di massima contrazione/stacco, 2s fase concentrica spinta.</td></tr>
+        <tr><td class="ex">Struttura Microciclo</td><td>3 ON / 1 OFF</td><td>Tre giorni consecutivi di allenamento seguiti rigorosamente da un giorno di riposo totale.</td></tr>
+      </tbody>
+    </table></div>
+  </section>
+
+  <section id="scheda">
+    <h2>4. Scheda di Allenamento: Split 3 Giorni ON / 1 Giorno OFF</h2>
+    <figure class="chart" aria-label="Serie totali per giorno">
+      <p class="chart-title">Volume Indicativo della Routine (Numero di Serie Totali per Giorno)</p>
+      <div class="bars">
+        <div class="bar" style="height:82%">18</div>
+        <div class="bar" style="height:82%">18</div>
+        <div class="bar" style="height:100%">22</div>
+        <div class="bar" style="height:0;padding:0"></div>
+      </div>
+      <div class="labels"><span>Giorno 1 (Petto/Bicipiti)</span><span>Giorno 2 (Gambe)</span><span>Giorno 3 (Schiena/Spalle)</span><span>Giorno 4 (Riposo)</span></div>
+    </figure>
+    <p>Il programma è suddiviso in 3 sedute operative ed un giorno obbligatorio di riposo rigenerativo. Ripetere il ciclo continuamente assicurando la progressione del carico sui primi esercizi di ciascuna seduta.</p>
+
+    <h3>Giorno 1: Petto &amp; Bicipiti</h3>
+    <div class="table-wrap"><table>
+      <thead><tr><th>Esercizio</th><th>Serie</th><th>Reps</th><th>Target %1RM</th><th>Recupero</th><th>Focus tecnico</th></tr></thead>
+      <tbody>
+        <tr><td class="ex">Panca Piana Bilanciere</td><td>4</td><td>6 - 8</td><td><span class="pct hot">80-85%</span></td><td>90 sec</td><td>Fermo al petto di 1s, traiettoria solida e scapole addotte.</td></tr>
+        <tr><td class="ex">Panca Inclinata Manubri</td><td>4</td><td>8 - 10</td><td><span class="pct">75-80%</span></td><td>75 sec</td><td>Inclinazione 30°. Massimo allungamento in basso.</td></tr>
+        <tr><td class="ex">Croci Panca Piana</td><td>3</td><td>10</td><td><span class="pct">70-75%</span></td><td>60 sec</td><td>Gomiti leggermente flessi, contrazione di picco in alto.</td></tr>
+        <tr><td class="ex">Barbell Curl (Bilanciere Dritto)</td><td>4</td><td>8 - 10</td><td><span class="pct hot">75-80%</span></td><td>75 sec</td><td>Corpo fermo, nessuna oscillazione lombare.</td></tr>
+        <tr><td class="ex">Incline Dumbbell Curl</td><td>3</td><td>10</td><td><span class="pct">70-75%</span></td><td>60 sec</td><td>Panca a 45°, supinazione marcata del polso in cima.</td></tr>
+      </tbody>
+    </table></div>
+
+    <h3>Giorno 2: Gambe (Quadricipiti, Femorali, Glutei)</h3>
+    <div class="table-wrap"><table>
+      <thead><tr><th>Esercizio</th><th>Serie</th><th>Reps</th><th>Target %1RM</th><th>Recupero</th><th>Focus tecnico</th></tr></thead>
+      <tbody>
+        <tr><td class="ex">Squat Pesante (Bilanciere)</td><td>4</td><td>6 - 8</td><td><span class="pct hot">80-85%</span></td><td>90 sec</td><td>Profondità sotto il parallelo. Spinta di tallone.</td></tr>
+        <tr><td class="ex">Leg Press 45°</td><td>4</td><td>8 - 10</td><td><span class="pct">75-80%</span></td><td>75 sec</td><td>Piedi a larghezza spalle. Evitare il blocco articolare.</td></tr>
+        <tr><td class="ex">Leg Extension</td><td>3</td><td>12</td><td><span class="pct">70%</span></td><td>60 sec</td><td>1s di contrazione isometrica in massima estensione.</td></tr>
+        <tr><td class="ex">Lying Leg Curl</td><td>4</td><td>10</td><td><span class="pct">75%</span></td><td>60 sec</td><td>Bacino incollato alla panca, eccentrica di 3 secondi.</td></tr>
+        <tr><td class="ex">Stacco Rumeno (RDL)</td><td>3</td><td>10</td><td><span class="pct hot">75-80%</span></td><td>75 sec</td><td>Focus su allungamento catena posteriore e bacino indietro.</td></tr>
+      </tbody>
+    </table></div>
+
+    <h3>Giorno 3: Schiena &amp; Spalle</h3>
+    <div class="table-wrap"><table>
+      <thead><tr><th>Esercizio</th><th>Serie</th><th>Reps</th><th>Target %1RM</th><th>Recupero</th><th>Focus tecnico</th></tr></thead>
+      <tbody>
+        <tr><td class="ex">Rematore Bilanciere (Busto 45°)</td><td>4</td><td>6 - 8</td><td><span class="pct hot">80-85%</span></td><td>90 sec</td><td>Trazione all'ombelico, schiena sempre in catena retta.</td></tr>
+        <tr><td class="ex">Trazioni alla Sbarra (Pull-ups)</td><td>4</td><td>8 - 10</td><td><span class="pct">BW / +75%</span></td><td>75 sec</td><td>Presa prona o neutra, mento oltre la sbarra.</td></tr>
+        <tr><td class="ex">Pulley Basso (Presa Stretta)</td><td>3</td><td>10</td><td><span class="pct">70-75%</span></td><td>60 sec</td><td>Adduzione scapolare completa nella fase finale.</td></tr>
+        <tr><td class="ex">Lento Avanti Bilanciere</td><td>4</td><td>6 - 8</td><td><span class="pct hot">80-85%</span></td><td>90 sec</td><td>Spinta verticale sopra la testa senza estendere la schiena.</td></tr>
+        <tr><td class="ex">Alzate Laterali Manubri</td><td>4</td><td>10</td><td><span class="pct">70%</span></td><td>60 sec</td><td>Traiettoria leggermente avanti al piano coronale.</td></tr>
+        <tr><td class="ex">Tirate al Mento / Haney Row</td><td>3</td><td>10</td><td><span class="pct">75%</span></td><td>60 sec</td><td>Variante di Haney: trazione posteriore al bilanciere.</td></tr>
+      </tbody>
+    </table></div>
+
+    <h3>Giorno 4: Riposo Totale</h3>
+    <div class="box"><h3>Direttive per il Giorno di Riposo (Day 4):</h3><p style="margin:0">Nessuna attività con i pesi. Consentiti 20-30 minuti di camminata blanda outdoor per favorire la circolazione sanguigna ed il recupero sistemico. Integrare con stretching leggero e massima idratazione.</p></div>
+  </section>
+
+  <section id="nutrizione">
+    <h2>5. Nutrizione &amp; Integrazione Old School</h2>
+    <p>Un protocollo ad alta densità richiede un apporto calorico e strutturale capace di supportare la riparazione dei tessuti. Lee Haney ha sempre promosso un'alimentazione basata su cibi densi di nutrienti, priva di junk food e con un apporto proteico costante.</p>
+    <h3>Alimentazione Cardine:</h3>
+    <ul class="list">
+      <li><strong>Proteine Nobili (2.0 - 2.2g per kg di peso corporeo):</strong> Bistecca magra di manzo, petto di pollo, uova intere, albumi e pesce bianco.</li>
+      <li><strong>Carbo a Rilascio Modulato:</strong> Riso basmati, patate dolci, fiocchi d'avena e gallette.</li>
+      <li><strong>Grassi Essenziali:</strong> Olio extravergine d'oliva, frutta secca guscio (mandorle/noci) e tuorli d'uovo.</li>
+    </ul>
+    <h3>Integrazione Consigliata Old School:</h3>
+    <ol class="list">
+      <li><strong>Creatina Monoidrato:</strong> 5g al giorno nel post-allenamento per ripristinare le scorte di CP.</li>
+      <li><strong>BCAA 2:1:1:</strong> 10g intra-workout per preservare il catabolismo ed attenuare la fatica centrale.</li>
+      <li><strong>Proteine del Siero del Latte (Whey):</strong> 30g subito dopo la seduta per innescare la sintesi proteica.</li>
+      <li><strong>Multivitaminico Ad Alto Dosaggio:</strong> Assunto a colazione per coprire i micronutrienti essenziali.</li>
+    </ol>
+    <p class="foot">Team Tatanka · Lee Haney Heavy Density Routine</p>
+  </section>
+</main>
+</body>
+</html>
